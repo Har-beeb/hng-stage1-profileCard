@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HNG Stage 1 - Profile Card</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <article data-testid="test-profile-card" class="profile-card">
+        <figure class="profile-avatar-container">
+          <img
+            src="./assets/hax.jpeg"
+            alt="Profile picture of Habeebullah"
+            data-testid="test-user-avatar"
+            class="profile-avatar"
+          />
+        </figure>
+
+        <div class="profile-content">
+          <header class="profile-header">
+            <h2 data-testid="test-user-name" class="profile-name">
+              Har-beebullah I.O
+            </h2>
+
+            <p
+              data-testid="test-user-time"
+              class="profile-time"
+              aria-live="polite"
+            >
+              0000000000000
+            </p>
+          </header>
+
+          <p data-testid="test-user-bio" class="profile-bio">
+            Tech geek and aspiring Software Product Engineer with a foundation
+            in Applied Physics & Electronics(UNILAG). I love applying
+            first-principles thinking to everything I build, from physical smart
+            home automation to full-stack web architecture. I'm currently
+            juggling the Frontend, Backend, and Product Design tracks at HNG
+            while advancing my engineering education via the University of
+            Helsinki's Full Stack Open.
+          </p>
+
+          <nav aria-label="Social links" class="profile-social">
+            <ul data-testid="test-user-social-links" class="social-links-list">
+              <li>
+                <a
+                  href="https://Linkedin.com/in/har-beebullah"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="test-user-social-linkedin"
+                  >Linkedin</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/har-beeb"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="test-user-social-github"
+                  >GitHub</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://twitter.com/crypto_hax"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="test-user-social-twitter"
+                  >Twitter</a
+                >
+              </li>
+            </ul>
+          </nav>
+
+          <div class="profile-lists">
+            <section aria-labelledby="hobbies-title" class="list-section">
+              <h3 id="hobbies-title" class="list-title">Hobbies</h3>
+              <ul data-testid="test-user-hobbies" class="list-hobbies">
+                <li>Console Gaming</li>
+                <li>Rubik's & Sudoku</li>
+                <li>Smart Home DIY</li>
+                <li>Reflective Writing</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="dislikes-title" class="list-section">
+              <h3 id="dislikes-title" class="list-title">Dislikes</h3>
+              <ul data-testid="test-user-dislikes" class="list-dislikes">
+                <li>Software Bugs</li>
+                <li>Mosquitoes (AA)</li>
+                <li>Large Gatherings</li>
+                <li>Unnecessary Attention</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </article>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

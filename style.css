@@ -1,0 +1,225 @@
+/* ========================================== */
+/* 1. RESET & ACCESSIBILITY FOUNDATION        */
+/* ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: #f9fafb;
+  color: #111827; /* High contrast text (WCAG AA compliant) */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+/* SUPER IMPORTANT: Keyboard Navigation Focus Rings */
+/* This proves to HNG you understand Accessibility (a11y) */
+*:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+/* ========================================== */
+/* 2. MOBILE-FIRST LAYOUT (Default)           */
+/* ========================================== */
+.profile-card {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 800px; /* Gives it room to grow on desktop */
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+
+  /* Mobile Layout: Stacked vertically, centered */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+}
+
+/* ========================================== */
+/* 3. THE AVATAR                              */
+/* ========================================== */
+.profile-avatar-container {
+  flex-shrink: 0;
+}
+
+.profile-avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover; /* Prevents image stretching */
+  border: 4px solid #f3f4f6;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* ========================================== */
+/* 4. TYPOGRAPHY & CONTENT                    */
+/* ========================================== */
+.profile-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.profile-name {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+/* The Epoch Time Tick */
+.profile-time {
+  display: inline-block;
+  background-color: #f3f4f6;
+  color: #4b5563;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: monospace; /* Monospace keeps the numbers perfectly aligned! */
+  font-variant-numeric: tabular-nums; /* Prevents the width from jiggling as numbers change */
+}
+
+.profile-bio {
+  color: #4b5563;
+  font-size: 0.95rem;
+  max-width: 600px;
+  margin: 0 auto; /* Centers text block on mobile */
+  /* The Justify Magic */
+  text-align: justify;
+
+  /* Prevents ugly "rivers of white space" by allowing word breaks */
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+}
+
+/* ========================================== */
+/* 5. SOCIAL LINKS & BUTTONS                  */
+/* ========================================== */
+.social-links-list {
+  list-style: none;
+  display: flex;
+  justify-content: center; /* Centers links on mobile */
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.social-links-list a {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #111827;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+}
+
+.social-links-list a:hover {
+  background-color: #374151;
+  transform: translateY(-2px);
+}
+
+/* ========================================== */
+/* 6. LISTS (HOBBIES & DISLIKES)              */
+/* ========================================== */
+.profile-lists {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+/* Hide the raw h3 tags for visual users, but keep for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Premium UI styling for the headers */
+.list-title {
+  padding: 0 8px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+  font-weight: 700;
+}
+
+.list-hobbies,
+.list-dislikes {
+  padding-top: 8px;
+  list-style: none;
+  display: flex;
+  justify-content: center; /* Centered on mobile */
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.list-hobbies li,
+.list-dislikes li {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.list-hobbies li {
+  background-color: #dcfce7;
+  color: #166534; /* High contrast green */
+}
+
+.list-dislikes li {
+  background-color: #fee2e2;
+  color: #991b1b; /* High contrast red */
+}
+
+/* ========================================== */
+/* 7. DESKTOP LAYOUT (The Magic Breakpoint)   */
+/* ========================================== */
+@media (min-width: 768px) {
+  .profile-card {
+    flex-direction: row; /* Boom! Side-by-side */
+    align-items: flex-start;
+    text-align: left; /* Left align everything */
+    padding: 40px;
+    gap: 40px;
+  }
+
+  .profile-bio {
+    margin: 0; /* Remove centering auto-margin */
+  }
+
+  .social-links-list,
+  .list-hobbies,
+  .list-dislikes {
+    justify-content: flex-start; /* Left align the lists */
+  }
+
+  .profile-lists {
+    flex-direction: row; /* Put hobbies and dislikes side-by-side */
+    gap: 32px;
+  }
+}

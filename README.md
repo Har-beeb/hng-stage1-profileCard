@@ -1,0 +1,1 @@
+This repository contains my submission for the HNG Internship Stage 1 Frontend track. It demonstrates core frontend engineering principles without the use of frameworks. Features include a stateful, interactive Todo component built with a unidirectional data flow, and a mobile-first Profile Card that strictly adheres to WCAG accessibility standards and semantic HTML5.
